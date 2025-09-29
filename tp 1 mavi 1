@@ -1,0 +1,46 @@
+// Source.cpp
+#include "raylib.h"
+#include <string>
+
+int main(void)
+{
+    // Dimensiones de la ventana
+    const int screenWidth = 800;
+    const int screenHeight = 450;
+
+    // Inicializar ventana con mi nombre en el título
+    InitWindow(screenWidth, screenHeight, "Tarjeta de Presentacion - Teo Torreg");
+
+    // FPS objetivo
+    SetTargetFPS(60);
+
+    // Mensajes para mostrar
+    std::string mensaje = "Hola mundo";
+    bool alternar = false;
+
+    // Bucle principal (se cierra con ESC o X)
+    while (!WindowShouldClose())
+    {
+        // Detectar si se presiona ESPACIO
+        if (IsKeyPressed(KEY_SPACE))
+        {
+            alternar = !alternar;
+            mensaje = alternar ? "Estoy aprendiendo en RAYLIB" : "Hola mundo";
+        }
+        // Dibujado
+        BeginDrawing();
+        ClearBackground(RAYWHITE);
+
+        // Texto principal centrado
+        int fontSize = 40;
+        int textWidth = MeasureText(mensaje.c_str(), fontSize);
+        DrawText(mensaje.c_str(), (screenWidth - textWidth) / 2, screenHeight / 4, fontSize, MAROON);
+
+        // Ejemplo de figura
+        DrawCircle(screenWidth / 2, screenHeight / 2, 80, RED);
+        EndDrawing();
+    }
+    // Limpiar recursos
+    CloseWindow();
+    return 0;
+}
